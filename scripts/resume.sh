@@ -9,7 +9,7 @@ dir=${CLAUDE_CONFIG_DIR:-$HOME/.claude}
 prompt='Your last turn stopped because the computer shut down. The shutdown also killed any tool that was running at that time. Continue the task from where it stopped.'
 
 # A session has a transcript only after its first message.
-transcript=$(ls "$dir"/projects/*/"$id".jsonl 2>/dev/null | head -n 1)
+transcript=$(find "$dir/projects" -maxdepth 2 -name "$id.jsonl" -print -quit 2>/dev/null)
 [ -n "$transcript" ] || exec claude "$@"
 
 # The last turn did not complete if the last message is a tool call, or a

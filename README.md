@@ -24,7 +24,8 @@ An Esc interrupt and a local command (`/clear`, `!cmd`) do not count as an open 
 
 ## Requirements
 
-Linux, tmux-resurrect, `jq`, procps `ps`. Tested with Claude Code 2.1.339 and tmux 3.8.
+Linux, tmux-resurrect, `jq`, procps `ps`.
+Tested with Claude Code 2.1.339 (native install), tmux 3.8 and tmux-resurrect 4.0.0.
 No Claude Code hook is necessary.
 
 ## Install
@@ -32,19 +33,23 @@ No Claude Code hook is necessary.
 Load the plugin after your tmux-resurrect options and before tmux-continuum,
 so that the options are ready before the automatic restore.
 
-With [TPM](https://github.com/tmux-plugins/tpm), from a git repository:
+With [TPM](https://github.com/tmux-plugins/tpm), add this line, then press prefix + I:
 
 ```tmux
-set -g @plugin '<user>/claude-resurrect'
+set -g @plugin 'TanguyHerbron/claude-resurrect'
 ```
 
-From a local folder:
+Without TPM, clone the repository, add the `run-shell` line to `~/.tmux.conf`, and run `tmux source-file ~/.tmux.conf`:
+
+```sh
+git clone https://github.com/TanguyHerbron/claude-resurrect ~/.tmux/plugins/claude-resurrect
+```
 
 ```tmux
-run-shell ~/Projects/claude-resurrect/claude-resurrect.tmux
+run-shell ~/.tmux/plugins/claude-resurrect/claude-resurrect.tmux
 ```
 
-Then run `tmux source-file ~/.tmux.conf`, and save once (prefix + Ctrl-s, or wait for tmux-continuum).
+After the install, save once (prefix + Ctrl-s, or wait for tmux-continuum).
 You do not have to restart the Claude sessions that run now.
 
 ## Limits
