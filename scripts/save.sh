@@ -11,7 +11,7 @@ tab=$(printf '\t')
 # Print the options of claude process $1 (with their values) in a form that is
 # safe to give to the shell again. Stop at the first other argument, because
 # it can be the launch prompt, and at the options that a resume adds.
-# ponytail: claude does not tell which options take a value. Thus a one-word
+# Limit: claude does not tell which options take a value. Thus a one-word
 # launch prompt after an option without a value ("claude --verbose hello")
 # stays, and an option before an argument with a space is lost.
 safe_options() {

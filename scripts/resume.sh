@@ -15,7 +15,7 @@ transcript=$(find "$dir/projects" -maxdepth 2 -name "$id.jsonl" -print -quit 2>/
 # The last turn did not complete if the last message is a tool call, or a
 # prompt or tool result without an answer. An Esc interrupt and a local
 # command (/clear, !cmd) do not start a turn.
-# ponytail: the transcript format is internal to Claude Code. If it changes,
+# Limit: the transcript format is internal to Claude Code. If it changes,
 # this test gives "complete" and the pane only resumes.
 if tail -n 500 "$transcript" | jq -nRe '
 	last(inputs | fromjson? | select((.type == "user" or .type == "assistant")

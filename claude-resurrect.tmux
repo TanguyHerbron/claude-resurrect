@@ -1,7 +1,7 @@
 #!/bin/sh
 # claude-resurrect: let tmux-resurrect restore Claude Code sessions.
 # Load it after your tmux-resurrect options and before tmux-continuum.
-# ponytail: tmux-resurrect types the path of resume.sh in the shell as it is,
+# Limit: tmux-resurrect types the path of resume.sh in the shell as it is,
 # thus a plugin path with a space is not supported.
 scripts="$(cd "$(dirname "$0")" && pwd)/scripts"
 
